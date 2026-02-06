@@ -1,0 +1,26 @@
+# IDE and editor files
+.vscode/
+.qoder/
+.idea/
+*.swp
+*.swo
+*~
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Node.js (if needed in future)
+node_modules/
+npm-debug.log*
+
+# Build artifacts (if any)
+dist/
+build/
+
+# Temporary files
+*.tmp
+*.temp

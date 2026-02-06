@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 300px;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    
+    label {
+      font-weight: bold;
+      font-size: 14px;
+    }
+    
+    input[type="number"] {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    
+    button {
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+    
+    .start-btn {
+      background-color: #4CAF50;
+      color: white;
+    }
+    
+    .start-btn:hover {
+      background-color: #45a049;
+    }
+    
+    .stop-btn {
+      background-color: #f44336;
+      color: white;
+    }
+    
+    .stop-btn:hover {
+      background-color: #da190b;
+    }
+    
+    .status {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 4px;
+      text-align: center;
+    }
+    
+    .active {
+      background-color: #e8f5e8;
+      border: 1px solid #4CAF50;
+    }
+    
+    .inactive {
+      background-color: #f5f5f5;
+      border: 1px solid #ccc;
+    }
+    
+    .countdown {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2196F3;
+      text-align: center;
+      margin: 10px 0;
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .button-group button {
+      flex: 1;
+    }
+    
+    .tabs-section {
+      margin-top: 20px;
+    }
+    
+    .tabs-section h3 {
+      margin-bottom: 10px;
+      font-size: 16px;
+      color: #333;
+    }
+    
+    .tab-item {
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background-color: #f9f9f9;
+    }
+    
+    .tab-title {
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 5px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .tab-url {
+      font-size: 12px;
+      color: #666;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    
+    .tab-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+    
+    .tab-controls {
+      display: flex;
+      gap: 5px;
+    }
+    
+    .small-btn {
+      padding: 4px 8px;
+      font-size: 12px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    
+    .refreshing {
+      background-color: #e8f5e8;
+      border-color: #4CAF50;
+    }
+    
+    .not-refreshing {
+      background-color: #f5f5f5;
+      border-color: #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Auto Refresh Tabs</h2>
+    
+    <div class="form-group">
+      <label for="interval">Refresh Interval (seconds):</label>
+      <input type="number" id="interval" min="10" max="3600" value="300">
+    </div>
+    
+    <div class="button-group">
+      <button id="startBtn" class="start-btn">Start Current Tab</button>
+      <button id="stopCurrentBtn" class="stop-btn disabled" disabled>Stop Current</button>
+    </div>
+    
+    <button id="stopAllBtn" class="stop-btn" style="background-color: #ff9800;">Stop All Refresh</button>
+    
+    <div class="tabs-section">
+      <h3>Active Refresh Tabs:</h3>
+      <div id="activeTabsList"></div>
+    </div>
+    
+    <div class="tabs-section">
+      <h3>All Open Tabs:</h3>
+      <div id="allTabsList"></div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

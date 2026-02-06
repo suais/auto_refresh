@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chrome Extension Icon Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .icon-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 10px 20px; margin: 5px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #45a049; }
+        textarea { width: 100%; height: 100px; margin: 10px 0; }
+        .download-link { display: inline-block; margin: 10px 5px; padding: 10px 15px; background: #2196F3; color: white; text-decoration: none; border-radius: 4px; }
+        .download-link:hover { background: #1976D2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Chrome Extension Icon Generator</h1>
+        <p>Click the buttons below to generate and download the required icon files:</p>
+        
+        <div class="icon-section">
+            <h3>16x16 Icon</h3>
+            <button onclick="generateIcon('icon16')">Generate & Download 16x16 Icon</button>
+            <br><textarea id="base64_16" readonly>iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAV0lEQVR4nGP8////fwYoYGRgYGD4////f0ZGRgYGBgaG////Gf7//88ABRgZ////zwAFGBkY/v//DwVQGoA0gDQw/v//H6QBrAGmAaQBpAEkCaIBpAEkCaIBpAEkCaIBpAEA2EYNMGthf9YAAAAASUVORK5CYII=</textarea>
+        </div>
+        
+        <div class="icon-section">
+            <h3>48x48 Icon</h3>
+            <button onclick="generateIcon('icon48')">Generate & Download 48x48 Icon</button>
+            <br><textarea id="base64_48" readonly>iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAWUlEQVR4nO3BMQ0AAAgDsOHfNC64gYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWF

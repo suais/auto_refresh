@@ -1,22 +1,29 @@
 // Content script for Auto Refresh Tab extension
 // This script runs in the context of web pages and can interact with the DOM
 
-console.log('Auto Refresh Tab content script loaded');
+// Check if Chrome extension APIs are available
+if (typeof chrome !== 'undefined' && chrome.runtime) {
+  console.log('Auto Refresh Tab content script loaded');
 
-// Listen for messages from the background script
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === 'getPageInfo') {
-    // Return information about the current page
-    sendResponse({
-      url: window.location.href,
-      title: document.title,
-      hostname: window.location.hostname
-    });
-  }
-  
-  // Handle other potential messages here
-  return true; // Required for async sendResponse
-});
+  // Listen for messages from the background script
+  chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
+    if (request.action === 'getPageInfo') {
+      // Return information about the current page
+      sendResponse({
+        url: window.location.href,
+        title: document.title,
+        hostname: window.location.hostname
+      });
+    } else if (request.action === 'showRefreshIndicator') {
+      injectRefreshIndicator();
+    }
+    
+    // Handle other potential messages here
+    return true; // Required for async sendResponse
+  });
+} else {
+  console.log('Chrome extension APIs not available in this context');
+}
 
 // Optional: Inject a small indicator on the page when auto-refresh is active
 function injectRefreshIndicator() {
@@ -50,10 +57,3 @@ function injectRefreshIndicator() {
   }, 5000);
 }
 
-// Listen for refresh events to show the indicator
-chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === 'showRefreshIndicator') {
-    injectRefreshIndicator();
-  }
-  return true;
-});

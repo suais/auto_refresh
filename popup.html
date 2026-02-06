@@ -34,31 +34,88 @@
       box-sizing: border-box;
     }
     
+    textarea {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 100%;
+      box-sizing: border-box;
+      resize: vertical;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    
+    /* 统一按钮基础样式 */
     button {
-      padding: 10px;
+      padding: 8px 16px;
       border: none;
       border-radius: 4px;
       cursor: pointer;
-      font-size: 16px;
-      transition: background-color 0.3s;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      text-align: center;
+      min-width: 80px;
     }
     
-    .start-btn {
+    /* 主要操作按钮 */
+    .btn-primary {
       background-color: #4CAF50;
       color: white;
     }
     
-    .start-btn:hover {
+    .btn-primary:hover:not(:disabled) {
       background-color: #45a049;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
     }
     
-    .stop-btn {
+    .btn-danger {
       background-color: #f44336;
       color: white;
     }
     
-    .stop-btn:hover {
+    .btn-danger:hover:not(:disabled) {
       background-color: #da190b;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(244, 67, 54, 0.3);
+    }
+    
+    .btn-warning {
+      background-color: #FF9800;
+      color: white;
+    }
+    
+    .btn-warning:hover:not(:disabled) {
+      background-color: #F57C00;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(255, 152, 0, 0.3);
+    }
+    
+    .btn-secondary {
+      background-color: #6c757d;
+      color: white;
+    }
+    
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #5a6268;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(108, 117, 125, 0.3);
+    }
+    
+    /* 小按钮样式 */
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 12px;
+      min-width: 60px;
+    }
+    
+    /* 按钮禁用状态 */
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
     }
     
     .status {
@@ -155,14 +212,6 @@
       gap: 5px;
     }
     
-    .small-btn {
-      padding: 4px 8px;
-      font-size: 12px;
-      border: none;
-      border-radius: 3px;
-      cursor: pointer;
-    }
-    
     .refreshing {
       background-color: #e8f5e8;
       border-color: #4CAF50;
@@ -184,15 +233,36 @@
     </div>
     
     <div class="button-group">
-      <button id="startBtn" class="start-btn">Start Current Tab</button>
-      <button id="stopCurrentBtn" class="stop-btn disabled" disabled>Stop Current</button>
+      <button id="startBtn" class="btn-primary">Start Current Tab</button>
+      <button id="stopCurrentBtn" class="btn-danger disabled" disabled>Stop Current</button>
     </div>
     
-    <button id="stopAllBtn" class="stop-btn" style="background-color: #ff9800;">Stop All Refresh</button>
+    <button id="stopAllBtn" class="btn-warning">Stop All Refresh</button>
     
     <div class="tabs-section">
       <h3>Active Refresh Tabs:</h3>
       <div id="activeTabsList"></div>
+    </div>
+    
+    <div class="tabs-section">
+      <h3>URL Monitoring:</h3>
+      <div class="form-group">
+        <label for="monitorUrls">Add URLs to monitor (one per line):</label>
+        <textarea id="monitorUrls" rows="3" placeholder="https://example.com
+https://google.com
+https://github.com"></textarea>
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+          <button id="addMonitorBtn" class="btn-primary btn-small" style="flex: 1;">Add to Monitor</button>
+          <button id="clearMonitorBtn" class="btn-danger btn-small" style="flex: 1;">Clear All</button>
+        </div>
+        <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px;">
+          <label for="monitorInterval">Check Interval (seconds):</label>
+          <input type="number" id="monitorInterval" min="5" max="300" value="30" style="width: 80px;">
+          <button id="setIntervalBtn" class="btn-warning btn-small">Set</button>
+        </div>
+        <div id="monitorStatus" style="margin-top: 10px; font-size: 12px;"></div>
+        <div id="monitoredUrlsList" style="margin-top: 10px;"></div>
+      </div>
     </div>
     
     <div class="tabs-section">
